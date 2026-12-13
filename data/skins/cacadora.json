@@ -1,0 +1,133 @@
+{
+ "nome": "Caçadora da Floresta",
+ "paleta": {
+  "g": "#2f6b35",
+  "h": "#7a4a2a",
+  "s": "#f0c8a0",
+  "b": "#ffffff",
+  "o": "#2a6a3a",
+  "m": "#5a7a3a",
+  "l": "#7a5a3a"
+ },
+ "cabeca": {
+  "cor": "#2f6b35",
+  "frente": [
+   "gggggggg",
+   "ghhhhhhg",
+   "gssssssg",
+   "gbossobg",
+   "gssssssg",
+   "gssssssg",
+   "ggssssgg",
+   "gggggggg"
+  ]
+ },
+ "corpo": {
+  "cor": "#5a7a3a",
+  "cinto": "#7a5a3a",
+  "frente": [
+   "lmmmmmm",
+   "mlmmmmm",
+   "mmlmmmm",
+   "mmmlmmm",
+   "mmmmlmm",
+   "mmmmmlm"
+  ]
+ },
+ "bracos": {
+  "cor": "#5a7a3a",
+  "maos": "#7a5a3a"
+ },
+ "pernas": {
+  "cor": "#4a3a2a",
+  "botas": "#2a2018"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.74,
+    -0.02
+   ],
+   "tam": [
+    0.86,
+    0.14,
+    0.8
+   ],
+   "cor": "#2f6b35"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.6,
+    -0.42
+   ],
+   "tam": [
+    0.5,
+    0.3,
+    0.14
+   ],
+   "cor": "#2f6b35"
+  },
+  {
+   "parte": "corpo",
+   "pos": [
+    0,
+    0.25,
+    -0.22
+   ],
+   "tam": [
+    0.62,
+    0.56,
+    0.06
+   ],
+   "cor": "#2f6b35"
+  },
+  {
+   "parte": "corpo",
+   "pos": [
+    0.16,
+    0.42,
+    -0.3
+   ],
+   "tam": [
+    0.14,
+    0.46,
+    0.14
+   ],
+   "cor": "#6b4a2a",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "parte": "corpo",
+   "pos": [
+    0.24,
+    0.7,
+    -0.3
+   ],
+   "tam": [
+    0.04,
+    0.14,
+    0.04
+   ],
+   "cor": "#f0e0a0",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  }
+ ],
+ "arma": {
+  "tipo": "arco",
+  "cor": "#8a5a2a",
+  "cabo": "#5a3a1a",
+  "corda": "#f0f0f0"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "nome": "Guardião Rubi",
+ "paleta": {
+  "c": "#3a2a20",
+  "s": "#f0c18e",
+  "b": "#ffffff",
+  "o": "#22324f",
+  "a": "#a82a2a",
+  "g": "#e0b040"
+ },
+ "cabeca": {
+  "cor": "#3a2a20",
+  "frente": [
+   "cccccccc",
+   "cccccccc",
+   "csssssc",
+   "sbossobs",
+   "ssssssss",
+   "cssssssc",
+   "cccccccc",
+   "cccccccc"
+  ]
+ },
+ "corpo": {
+  "cor": "#a82a2a",
+  "cinto": "#6b4a2a",
+  "frente": [
+   "aaagaaa",
+   "aaagaaa",
+   "aggggga",
+   "aaagaaa",
+   "aaagaaa",
+   "aaagaaa"
+  ]
+ },
+ "bracos": {
+  "cor": "#d8b860",
+  "maos": "#7a5a3a",
+  "ombreira": "#e0c060"
+ },
+ "pernas": {
+  "cor": "#2b3550",
+  "botas": "#5a3d22"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.66,
+    0
+   ],
+   "tam": [
+    0.86,
+    0.22,
+    0.78
+   ],
+   "cor": "#e0c060"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.42,
+    0.38
+   ],
+   "tam": [
+    0.08,
+    0.3,
+    0.04
+   ],
+   "cor": "#e0c060"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.86,
+    -0.05
+   ],
+   "tam": [
+    0.1,
+    0.22,
+    0.5
+   ],
+   "cor": "#a82a2a"
+  }
+ ],
+ "arma": {
+  "tipo": "espada",
+  "cor": "#dfe3ea",
+  "detalhe": "#e0b040",
+  "cabo": "#6b4a2a"
+ },
+ "escudo": {
+  "cor": "#a82a2a",
+  "borda": "#e0b040",
+  "frente": [
+   "aaagaaa",
+   "aaagaaa",
+   "aggggga",
+   "aaagaaa",
+   "aaagaaa",
+   "aaagaaa",
+   "aaaaaaa"
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "nome": "Chefe Goblin",
+ "escala": 1.35,
+ "paleta": {
+  "g": "#4a7a2a",
+  "y": "#ffcc30",
+  "r": "#e02020",
+  "d": "#1a2a10",
+  "w": "#f0f0e0",
+  "x": "#c02a2a"
+ },
+ "cabeca": {
+  "cor": "#4a7a2a",
+  "frente": [
+   "gggggggg",
+   "gxggggxg",
+   "gyrggryg",
+   "gxggggxg",
+   "gggggggg",
+   "gdwddwdg",
+   "gddddddd",
+   "gggggggg"
+  ]
+ },
+ "corpo": {
+  "cor": "#5a3a2a",
+  "cinto": "#2a1a10"
+ },
+ "bracos": {
+  "cor": "#4a7a2a",
+  "maos": "#3a2a1a",
+  "ombreira": "#e8e0c8"
+ },
+ "pernas": {
+  "cor": "#3a2a1a",
+  "botas": "#2a1a10"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    -0.5,
+    0.42,
+    0
+   ],
+   "tam": [
+    0.28,
+    0.14,
+    0.08
+   ],
+   "cor": "#4a7a2a",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0.5,
+    0.42,
+    0
+   ],
+   "tam": [
+    0.28,
+    0.14,
+    0.08
+   ],
+   "cor": "#4a7a2a",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.76,
+    0
+   ],
+   "tam": [
+    0.6,
+    0.12,
+    0.6
+   ],
+   "cor": "#e8e0c8"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.88,
+    0
+   ],
+   "tam": [
+    0.12,
+    0.2,
+    0.12
+   ],
+   "cor": "#e8e0c8"
+  }
+ ],
+ "arma": {
+  "tipo": "machado",
+  "cor": "#8a8e98",
+  "cabo": "#3a2a1a"
+ }
+}

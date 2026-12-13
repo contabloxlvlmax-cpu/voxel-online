@@ -1,0 +1,109 @@
+{
+ "nome": "Clérigo da Luz",
+ "paleta": {
+  "h": "#8a5a2a",
+  "s": "#f0c8a0",
+  "b": "#ffffff",
+  "o": "#3a5a9a",
+  "r": "#c07060",
+  "w": "#f0f0ea",
+  "g": "#e0b040"
+ },
+ "cabeca": {
+  "cor": "#8a5a2a",
+  "frente": [
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hssssssh",
+   "sbossobs",
+   "ssssssss",
+   "ssssssss",
+   "sssrrsss",
+   "ssssssss"
+  ]
+ },
+ "corpo": {
+  "cor": "#f0f0ea",
+  "cinto": "#e0b040",
+  "frente": [
+   "wwwgwww",
+   "wwwgwww",
+   "wgggggw",
+   "wwwgwww",
+   "wwwgwww",
+   "wwwgwww"
+  ]
+ },
+ "bracos": {
+  "cor": "#f0f0ea",
+  "maos": "#f0c8a0",
+  "ombreira": "#e0b040"
+ },
+ "pernas": {
+  "cor": "#e4e4dc",
+  "botas": "#8a6a3a"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.86,
+    0
+   ],
+   "tam": [
+    0.52,
+    0.34,
+    0.5
+   ],
+   "cor": "#f4f4f0"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.76,
+    0
+   ],
+   "tam": [
+    0.56,
+    0.08,
+    0.54
+   ],
+   "cor": "#e0b040"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.94,
+    0.26
+   ],
+   "tam": [
+    0.06,
+    0.2,
+    0.02
+   ],
+   "cor": "#e0b040"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.97,
+    0.26
+   ],
+   "tam": [
+    0.16,
+    0.06,
+    0.02
+   ],
+   "cor": "#e0b040"
+  }
+ ],
+ "arma": {
+  "tipo": "maca",
+  "cor": "#e8c050",
+  "cabo": "#8a6a3a"
+ }
+}

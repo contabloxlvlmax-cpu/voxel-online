@@ -1,0 +1,75 @@
+{
+ "ordem": 6,
+ "nome": "Sombra",
+ "tags": "Assassino · Mobilidade",
+ "subtitulo": "Assassino · mobilidade · explosão",
+ "descricao": "Adagas duplas. Muito rápido, entra e sai da luta num piscar.",
+ "skin": "sombra",
+ "cor": "#7a4ab8",
+ "atributos": {
+  "vida": 50,
+  "dano": 85,
+  "velocidade": 95
+ },
+ "stats": {
+  "vida": 100,
+  "mana": 70,
+  "dano": 14,
+  "velocidade": 5.8,
+  "alcance": 1.5,
+  "ataque": "corpo",
+  "recarga_ataque": 0.45
+ },
+ "habilidades": [
+  {
+   "nome": "Passo Sombrio",
+   "descricao": "Atravessa 6 m cortando tudo no caminho.",
+   "tipo": "investida",
+   "distancia": 6,
+   "dano": 1.6,
+   "custo_mp": 10,
+   "recarga": 6,
+   "cor": "#9a6aff"
+  },
+  {
+   "nome": "Lâminas Giratórias",
+   "descricao": "Corta os inimigos em volta.",
+   "tipo": "area",
+   "raio": 2.3,
+   "dano": 1.5,
+   "custo_mp": 12,
+   "recarga": 5,
+   "cor": "#c0a0ff"
+  },
+  {
+   "nome": "Véu",
+   "descricao": "+40% de velocidade e +20% de dano por 5 s.",
+   "tipo": "buff",
+   "buff": {
+    "velocidade": 1.4,
+    "dano": 1.2
+   },
+   "duracao": 5,
+   "custo_mp": 12,
+   "recarga": 14,
+   "cor": "#6a4aaa"
+  }
+ ],
+ "suprema": {
+  "nome": "Mil Cortes",
+  "descricao": "Cinco rajadas de cortes em volta que atordoam.",
+  "tipo": "area",
+  "raio": 3.2,
+  "dano": 0.9,
+  "atordoa": 0.6,
+  "repeticoes": 5,
+  "intervalo": 0.2,
+  "custo_mp": 35,
+  "recarga": 40,
+  "cor": "#e070ff"
+ },
+ "skins": [
+  "sombra",
+  "sombra_carmesim"
+ ]
+}

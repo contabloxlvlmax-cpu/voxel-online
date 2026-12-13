@@ -1,0 +1,74 @@
+{
+ "ordem": 2,
+ "nome": "Berserker",
+ "tags": "Corpo a corpo · Fúria",
+ "subtitulo": "Corpo a corpo · fúria · dano",
+ "descricao": "Dois machados. Bate forte em área e se cura com a fúria da suprema.",
+ "skin": "berserker",
+ "cor": "#d84a3a",
+ "atributos": {
+  "vida": 75,
+  "dano": 80,
+  "velocidade": 70
+ },
+ "stats": {
+  "vida": 130,
+  "mana": 50,
+  "dano": 15,
+  "velocidade": 5.0,
+  "alcance": 1.8,
+  "ataque": "corpo",
+  "recarga_ataque": 0.75
+ },
+ "habilidades": [
+  {
+   "nome": "Giro de Machado",
+   "descricao": "Gira os machados acertando todos em volta.",
+   "tipo": "area",
+   "raio": 2.6,
+   "dano": 1.4,
+   "custo_mp": 10,
+   "recarga": 5,
+   "cor": "#ff5a3a"
+  },
+  {
+   "nome": "Salto Esmagador",
+   "descricao": "Salta 5 m e esmaga a área onde cai.",
+   "tipo": "investida",
+   "distancia": 5,
+   "dano": 0.5,
+   "raio_impacto": 2.4,
+   "dano_impacto": 1.8,
+   "custo_mp": 14,
+   "recarga": 9,
+   "cor": "#ff8a3a"
+  },
+  {
+   "nome": "Rugido",
+   "descricao": "+30% de dano e +20% de velocidade por 6 s.",
+   "tipo": "buff",
+   "buff": {
+    "dano": 1.3,
+    "velocidade": 1.2
+   },
+   "duracao": 6,
+   "custo_mp": 12,
+   "recarga": 15,
+   "cor": "#ffb03a"
+  }
+ ],
+ "suprema": {
+  "nome": "Fúria Rubra",
+  "descricao": "+60% de dano, +25% de velocidade e cura 25% do dano causado por 8 s.",
+  "tipo": "buff",
+  "buff": {
+   "dano": 1.6,
+   "velocidade": 1.25,
+   "roubo_vida": 0.25
+  },
+  "duracao": 8,
+  "custo_mp": 30,
+  "recarga": 45,
+  "cor": "#ff3030"
+ }
+}

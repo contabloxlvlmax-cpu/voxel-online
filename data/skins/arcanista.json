@@ -1,0 +1,157 @@
+{
+ "nome": "Arcanista Violeta",
+ "paleta": {
+  "w": "#f2f2f2",
+  "s": "#f0c8a0",
+  "b": "#ffffff",
+  "o": "#3a2a6a",
+  "g": "#e0b040",
+  "p": "#4a3aa8"
+ },
+ "cabeca": {
+  "cor": "#f0c8a0",
+  "frente": [
+   "wwwwwwww",
+   "wssssssw",
+   "sbossobs",
+   "ssssssss",
+   "swwwwwws",
+   "wwwwwwww",
+   "wwwwwwww",
+   ".wwwwww."
+  ],
+  "lados": [
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "........",
+   "........"
+  ],
+  "tras": [
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "wwwwwwww",
+   "........"
+  ]
+ },
+ "corpo": {
+  "cor": "#4a3aa8",
+  "cinto": "#e0b040",
+  "frente": [
+   "pgpppgp",
+   "ppgpgpp",
+   "pppgppp",
+   "pppgppp",
+   "pppgppp",
+   "pppgppp"
+  ]
+ },
+ "bracos": {
+  "cor": "#4a3aa8",
+  "maos": "#f0c8a0",
+  "ombreira": "#5a2a9a"
+ },
+ "pernas": {
+  "cor": "#3a2d86",
+  "botas": "#2a2060"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.74,
+    0
+   ],
+   "tam": [
+    1.12,
+    0.08,
+    1.0
+   ],
+   "cor": "#5a2a9a"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.9,
+    0
+   ],
+   "tam": [
+    0.7,
+    0.26,
+    0.62
+   ],
+   "cor": "#5a2a9a"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    1.12,
+    -0.05
+   ],
+   "tam": [
+    0.46,
+    0.22,
+    0.42
+   ],
+   "cor": "#5a2a9a"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    1.3,
+    -0.12
+   ],
+   "tam": [
+    0.24,
+    0.2,
+    0.24
+   ],
+   "cor": "#5a2a9a"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0.2,
+    0.95,
+    0.32
+   ],
+   "tam": [
+    0.1,
+    0.1,
+    0.04
+   ],
+   "cor": "#ffd84a",
+   "brilho": true
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    -0.08,
+    0.3
+   ],
+   "tam": [
+    0.5,
+    0.26,
+    0.14
+   ],
+   "cor": "#f2f2f2"
+  }
+ ],
+ "arma": {
+  "tipo": "cajado",
+  "cor": "#a060ff",
+  "cabo": "#6b4a2a"
+ }
+}

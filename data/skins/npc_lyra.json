@@ -1,0 +1,76 @@
+{
+ "nome": "Mestra Lyra",
+ "paleta": {
+  "h": "#c84a3a",
+  "s": "#f0c8a0",
+  "b": "#ffffff",
+  "o": "#2a6a8a",
+  "t": "#2a8a8a",
+  "g": "#e0b040"
+ },
+ "cabeca": {
+  "cor": "#c84a3a",
+  "frente": [
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hssssssh",
+   "hbossobh",
+   "hssssssh",
+   "hssssssh",
+   "h.ssss.h",
+   "hh....hh"
+  ],
+  "tras": [
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "hhhhhhhh"
+  ]
+ },
+ "corpo": {
+  "cor": "#2a8a8a",
+  "cinto": "#e0b040",
+  "frente": [
+   "tttgttt",
+   "ttgtgtt",
+   "tttgttt",
+   "tttgttt",
+   "tttgttt",
+   "tttgttt"
+  ]
+ },
+ "bracos": {
+  "cor": "#2a8a8a",
+  "maos": "#f0c8a0",
+  "ombreira": "#e0b040"
+ },
+ "pernas": {
+  "cor": "#1f6a6a",
+  "botas": "#5a3a22"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.1,
+    -0.4
+   ],
+   "tam": [
+    0.6,
+    0.6,
+    0.12
+   ],
+   "cor": "#c84a3a"
+  }
+ ],
+ "arma": {
+  "tipo": "cajado",
+  "cor": "#7af0e0",
+  "cabo": "#6b4a2a"
+ }
+}

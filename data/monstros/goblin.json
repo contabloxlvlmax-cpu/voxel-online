@@ -1,0 +1,12 @@
+{
+ "nome": "Goblin",
+ "nivel": 1,
+ "skin": "goblin",
+ "vida": 45,
+ "dano": 6,
+ "velocidade": 2.8,
+ "xp": 22,
+ "alcance": 1.3,
+ "visao": 8,
+ "recarga": 1.4
+}

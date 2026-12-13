@@ -1,0 +1,77 @@
+{
+ "ordem": 3,
+ "nome": "Arcanista",
+ "tags": "Magia · Área",
+ "subtitulo": "Distância · magia · área",
+ "descricao": "Cajado arcano. Frágil, mas destrói grupos inteiros de longe.",
+ "skin": "arcanista",
+ "cor": "#9a5ae0",
+ "atributos": {
+  "vida": 45,
+  "dano": 90,
+  "velocidade": 50
+ },
+ "stats": {
+  "vida": 90,
+  "mana": 120,
+  "dano": 13,
+  "velocidade": 4.6,
+  "alcance": 9,
+  "ataque": "projetil",
+  "recarga_ataque": 0.7,
+  "cor_projetil": "#b070ff"
+ },
+ "habilidades": [
+  {
+   "nome": "Bola de Fogo",
+   "descricao": "Projétil que explode em área.",
+   "tipo": "projetil",
+   "dano": 2.0,
+   "raio_impacto": 2.0,
+   "velocidade": 14,
+   "alcance": 12,
+   "tamanho": 0.4,
+   "custo_mp": 15,
+   "recarga": 4,
+   "cor": "#ff7a2a"
+  },
+  {
+   "nome": "Nova Gélida",
+   "descricao": "Congela tudo em volta por 2 s.",
+   "tipo": "area",
+   "raio": 3.2,
+   "dano": 1.0,
+   "atordoa": 2.0,
+   "custo_mp": 20,
+   "recarga": 10,
+   "cor": "#7ad8ff"
+  },
+  {
+   "nome": "Piscar",
+   "descricao": "Teleporta 6 m para frente.",
+   "tipo": "investida",
+   "distancia": 6,
+   "dano": 0,
+   "custo_mp": 10,
+   "recarga": 7,
+   "cor": "#c090ff"
+  }
+ ],
+ "suprema": {
+  "nome": "Chuva Arcana",
+  "descricao": "Quatro explosões arcanas gigantes à sua frente.",
+  "tipo": "area",
+  "raio": 4.5,
+  "deslocamento": 2,
+  "dano": 1.6,
+  "repeticoes": 4,
+  "intervalo": 0.35,
+  "custo_mp": 50,
+  "recarga": 40,
+  "cor": "#b070ff"
+ },
+ "skins": [
+  "arcanista",
+  "arcanista_gelo"
+ ]
+}

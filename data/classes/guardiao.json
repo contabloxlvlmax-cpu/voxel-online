@@ -1,0 +1,75 @@
+{
+ "ordem": 1,
+ "nome": "Guardião",
+ "tags": "Tanque · Proteção",
+ "subtitulo": "Linha de frente · proteção · controle",
+ "descricao": "Espada e escudo. Aguenta pancada, atordoa inimigos e protege o grupo.",
+ "skin": "guardiao",
+ "cor": "#4a7ae0",
+ "atributos": {
+  "vida": 90,
+  "dano": 55,
+  "velocidade": 50
+ },
+ "stats": {
+  "vida": 160,
+  "mana": 60,
+  "dano": 11,
+  "velocidade": 4.6,
+  "alcance": 1.7,
+  "ataque": "corpo",
+  "recarga_ataque": 0.65
+ },
+ "habilidades": [
+  {
+   "nome": "Golpe de Escudo",
+   "descricao": "Atordoa os inimigos próximos por 1,5 s.",
+   "tipo": "area",
+   "raio": 2.3,
+   "dano": 1.2,
+   "atordoa": 1.5,
+   "custo_mp": 10,
+   "recarga": 6,
+   "cor": "#7aa8ff"
+  },
+  {
+   "nome": "Investida",
+   "descricao": "Avança 5 m causando dano no caminho.",
+   "tipo": "investida",
+   "distancia": 5,
+   "dano": 1.5,
+   "custo_mp": 12,
+   "recarga": 8,
+   "cor": "#ffd27a"
+  },
+  {
+   "nome": "Muralha",
+   "descricao": "Recebe 60% menos dano por 5 s.",
+   "tipo": "buff",
+   "buff": {
+    "reducao": 0.6
+   },
+   "duracao": 5,
+   "custo_mp": 15,
+   "recarga": 14,
+   "cor": "#c0d8ff"
+  }
+ ],
+ "suprema": {
+  "nome": "Juramento de Aço",
+  "descricao": "+50% de dano e 50% menos dano recebido por 8 s.",
+  "tipo": "buff",
+  "buff": {
+   "dano": 1.5,
+   "reducao": 0.5
+  },
+  "duracao": 8,
+  "custo_mp": 30,
+  "recarga": 45,
+  "cor": "#ffe08a"
+ },
+ "skins": [
+  "guardiao",
+  "guardiao_rubi"
+ ]
+}

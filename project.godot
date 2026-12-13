@@ -1,0 +1,33 @@
+; Projeto Godot 4.5 — Voxel Online (base de MMORPG)
+config_version=5
+
+[application]
+
+config/name="Voxel Online"
+config/description="Base de MMORPG voxel para celular"
+run/main_scene="res://scenes/menu.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[autoload]
+
+Dados="*res://scripts/dados.gd"
+Rede="*res://scripts/rede.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+anti_aliasing/quality/msaa_3d=1

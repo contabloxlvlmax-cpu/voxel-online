@@ -1,0 +1,108 @@
+{
+ "nome": "Guardião Real",
+ "paleta": {
+  "c": "#e9cf7a",
+  "s": "#f0c18e",
+  "b": "#ffffff",
+  "o": "#22324f",
+  "a": "#2b4aa8",
+  "g": "#e0b040"
+ },
+ "cabeca": {
+  "cor": "#e9cf7a",
+  "frente": [
+   "cccccccc",
+   "cccccccc",
+   "csssssc",
+   "sbossobs",
+   "ssssssss",
+   "cssssssc",
+   "cccccccc",
+   "cccccccc"
+  ]
+ },
+ "corpo": {
+  "cor": "#2b4aa8",
+  "cinto": "#6b4a2a",
+  "frente": [
+   "aaagaaa",
+   "aaagaaa",
+   "aggggga",
+   "aaagaaa",
+   "aaagaaa",
+   "aaagaaa"
+  ]
+ },
+ "bracos": {
+  "cor": "#c9ccd6",
+  "maos": "#7a5a3a",
+  "ombreira": "#e0c060"
+ },
+ "pernas": {
+  "cor": "#2b3550",
+  "botas": "#5a3d22"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.66,
+    0
+   ],
+   "tam": [
+    0.86,
+    0.22,
+    0.78
+   ],
+   "cor": "#cfd2dc"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.42,
+    0.38
+   ],
+   "tam": [
+    0.08,
+    0.3,
+    0.04
+   ],
+   "cor": "#cfd2dc"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.86,
+    -0.05
+   ],
+   "tam": [
+    0.1,
+    0.22,
+    0.5
+   ],
+   "cor": "#2b4aa8"
+  }
+ ],
+ "arma": {
+  "tipo": "espada",
+  "cor": "#dfe3ea",
+  "detalhe": "#e0b040",
+  "cabo": "#6b4a2a"
+ },
+ "escudo": {
+  "cor": "#2b4aa8",
+  "borda": "#e0b040",
+  "frente": [
+   "aaagaaa",
+   "aaagaaa",
+   "aggggga",
+   "aaagaaa",
+   "aaagaaa",
+   "aaagaaa",
+   "aaaaaaa"
+  ]
+ }
+}

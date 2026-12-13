@@ -1,0 +1,12 @@
+{
+ "nome": "Chefe Goblin",
+ "nivel": 5,
+ "skin": "goblin_chefe",
+ "vida": 320,
+ "dano": 16,
+ "velocidade": 2.4,
+ "xp": 160,
+ "alcance": 1.9,
+ "visao": 10,
+ "recarga": 1.8
+}

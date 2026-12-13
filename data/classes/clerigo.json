@@ -1,0 +1,70 @@
+{
+ "ordem": 5,
+ "nome": "Clérigo",
+ "tags": "Cura · Suporte",
+ "subtitulo": "Cura · suporte · resistência",
+ "descricao": "Maça sagrada. Se cura, resiste e atordoa com luz.",
+ "skin": "clerigo",
+ "cor": "#e0c050",
+ "atributos": {
+  "vida": 70,
+  "dano": 45,
+  "velocidade": 50
+ },
+ "stats": {
+  "vida": 120,
+  "mana": 110,
+  "dano": 10,
+  "velocidade": 4.8,
+  "alcance": 1.7,
+  "ataque": "corpo",
+  "recarga_ataque": 0.7
+ },
+ "habilidades": [
+  {
+   "nome": "Luz Sagrada",
+   "descricao": "Cura 35% da vida.",
+   "tipo": "cura",
+   "cura": 0.35,
+   "custo_mp": 20,
+   "recarga": 8,
+   "cor": "#fff2a0"
+  },
+  {
+   "nome": "Martelo Sagrado",
+   "descricao": "Arremessa um martelo que atordoa.",
+   "tipo": "projetil",
+   "dano": 1.8,
+   "atordoa": 1.2,
+   "velocidade": 16,
+   "alcance": 10,
+   "tamanho": 0.35,
+   "custo_mp": 12,
+   "recarga": 6,
+   "cor": "#ffe060"
+  },
+  {
+   "nome": "Bênção",
+   "descricao": "Recebe 35% menos dano por 8 s.",
+   "tipo": "buff",
+   "buff": {
+    "reducao": 0.35
+   },
+   "duracao": 8,
+   "custo_mp": 15,
+   "recarga": 16,
+   "cor": "#fff6c0"
+  }
+ ],
+ "suprema": {
+  "nome": "Milagre",
+  "descricao": "Cura toda a vida e fere os inimigos em volta.",
+  "tipo": "area",
+  "raio": 4,
+  "dano": 2.5,
+  "cura": 1.0,
+  "custo_mp": 40,
+  "recarga": 50,
+  "cor": "#fff6c0"
+ }
+}

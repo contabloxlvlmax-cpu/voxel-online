@@ -1,0 +1,158 @@
+{
+ "nome": "Berserker do Norte",
+ "paleta": {
+  "h": "#2a1d18",
+  "s": "#e8b48a",
+  "r": "#c8323a",
+  "b": "#ffffff",
+  "o": "#3060c0",
+  "l": "#6b3b2a",
+  "g": "#d0a040"
+ },
+ "cabeca": {
+  "cor": "#2a1d18",
+  "frente": [
+   "hhhhhhhh",
+   "hhhhhhhh",
+   "srrssrrs",
+   "sbossobs",
+   "ssssssss",
+   "hhsssshh",
+   "hhhhhhhh",
+   "hhhhhhhh"
+  ]
+ },
+ "corpo": {
+  "cor": "#6b3b2a",
+  "cinto": "#3a2618",
+  "frente": [
+   "glllllg",
+   "lglllgl",
+   "llglgll",
+   "lllglll",
+   "llglgll",
+   "lglllgl"
+  ]
+ },
+ "bracos": {
+  "cor": "#e8b48a",
+  "maos": "#5a3a28",
+  "ombreira": "#8a6a4a"
+ },
+ "pernas": {
+  "cor": "#5a3a28",
+  "botas": "#3a2618"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.66,
+    0
+   ],
+   "tam": [
+    0.86,
+    0.18,
+    0.78
+   ],
+   "cor": "#8a8e98"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    -0.52,
+    0.66,
+    0
+   ],
+   "tam": [
+    0.3,
+    0.12,
+    0.12
+   ],
+   "cor": "#efe6d0",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    -0.66,
+    0.86,
+    0
+   ],
+   "tam": [
+    0.12,
+    0.32,
+    0.12
+   ],
+   "cor": "#efe6d0",
+   "rot": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0.52,
+    0.66,
+    0
+   ],
+   "tam": [
+    0.3,
+    0.12,
+    0.12
+   ],
+   "cor": "#efe6d0",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0.66,
+    0.86,
+    0
+   ],
+   "tam": [
+    0.12,
+    0.32,
+    0.12
+   ],
+   "cor": "#efe6d0",
+   "rot": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.02,
+    0.33
+   ],
+   "tam": [
+    0.6,
+    0.2,
+    0.12
+   ],
+   "cor": "#2a1d18"
+  }
+ ],
+ "arma": {
+  "tipo": "machado",
+  "cor": "#b8bcc6",
+  "cabo": "#5a3a28",
+  "duplo": true
+ }
+}

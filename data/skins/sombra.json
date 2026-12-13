@@ -1,0 +1,93 @@
+{
+ "nome": "Sombra Noturna",
+ "paleta": {
+  "p": "#2a2438",
+  "k": "#1a1622",
+  "y": "#ffd84a",
+  "m": "#5a3a8a",
+  "v": "#7a4ab8"
+ },
+ "cabeca": {
+  "cor": "#2a2438",
+  "frente": [
+   "pppppppp",
+   "pppppppp",
+   "pkkkkkkp",
+   "pkykkykp",
+   "pkkkkkkp",
+   "pmmmmmmp",
+   "pmmmmmmp",
+   "pppppppp"
+  ]
+ },
+ "corpo": {
+  "cor": "#2e2a40",
+  "cinto": "#5a3a8a",
+  "frente": [
+   "vpppppv",
+   "pvpppvp",
+   "ppvpvpp",
+   "pppvppp",
+   "ppvpvpp",
+   "pvpppvp"
+  ]
+ },
+ "bracos": {
+  "cor": "#2e2a40",
+  "maos": "#1a1622"
+ },
+ "pernas": {
+  "cor": "#24202f",
+  "botas": "#151219"
+ },
+ "acessorios": [
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.76,
+    -0.06
+   ],
+   "tam": [
+    0.6,
+    0.16,
+    0.6
+   ],
+   "cor": "#2a2438"
+  },
+  {
+   "parte": "cabeca",
+   "pos": [
+    0,
+    0.86,
+    -0.18
+   ],
+   "tam": [
+    0.3,
+    0.14,
+    0.3
+   ],
+   "cor": "#2a2438"
+  },
+  {
+   "parte": "corpo",
+   "pos": [
+    0,
+    0.2,
+    -0.22
+   ],
+   "tam": [
+    0.6,
+    0.6,
+    0.06
+   ],
+   "cor": "#3a2a5a"
+  }
+ ],
+ "arma": {
+  "tipo": "adaga",
+  "cor": "#c0b8e8",
+  "cabo": "#3a2a4a",
+  "duplo": true
+ }
+}
