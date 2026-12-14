@@ -35,6 +35,8 @@ data/
   mapas/     o mapa, desenhado com letras
 assets/modelos/  coloque aqui modelos .glb do Blockbench (opcional)
 scripts/     o código (GDScript)
+             montador_mapa.gd = desenha o cenário; construtor.gd = junta tudo em poucas malhas (leve no celular)
+             icones.gd = ícones desenhados por código; minimapa.gd = minimapa redondo
 scenes/      menu, seleção de classe e mundo
 ```
 
@@ -110,7 +112,7 @@ Copie `data/classes/guardiao.json`. Os campos principais:
 
 ### Habilidades (sem programar)
 
-Toda habilidade tem `tipo`, `nome`, `descricao`, `custo_mp`, `recarga` (segundos) e `cor`.
+Toda habilidade tem `tipo`, `nome`, `descricao`, `custo_mp`, `recarga` (segundos) e `cor`. Opcional: `icone` (espada, area, projetil, investida, cura, buff, estrela, machado...).
 
 | tipo | o que faz | campos úteis |
 |---|---|---|
@@ -132,7 +134,7 @@ Nesses campos:
 `data/monstros/goblin.json`:
 ```json
 { "nome": "Goblin", "nivel": 1, "skin": "goblin", "vida": 45, "dano": 6,
-  "velocidade": 2.8, "xp": 22, "alcance": 1.3, "visao": 8, "recarga": 1.4 }
+  "velocidade": 2.8, "xp": 22, "ouro": 6, "alcance": 1.3, "visao": 8, "recarga": 1.4 }
 ```
 A aparência é uma skin normal, em `data/skins/`. Para colocar o monstro no mapa, ligue uma letra a ele em `"monstros"` no mapa.
 
@@ -156,6 +158,9 @@ A aparência é uma skin normal, em `data/skins/`. Para colocar o monstro no map
 | `L` | poste de luz |
 | `R` | rocha |
 | `C` | cristal |
+| `X` | árvore de Natal |
+| `M` | barraca de feira (toldo listrado) |
+| `O` | tocha |
 | `P` | onde o jogador nasce |
 | `N` | NPC |
 | `G`, `B` | monstros (definidos em `"monstros"`) |

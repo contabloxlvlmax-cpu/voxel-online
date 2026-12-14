@@ -22,6 +22,7 @@ var caido := false
 var usa_modelo := false
 var _t := 0.0
 var _paleta := {}
+var _escala_base := Vector3.ONE
 static var _tex_cache := {}
 
 func construir(skin: Dictionary) -> void:
@@ -32,6 +33,7 @@ func construir(skin: Dictionary) -> void:
 	perna_e = null
 	usa_modelo = false
 	scale = Vector3.ONE * float(skin.get("escala", 1.0))
+	_escala_base = scale
 	var modelo := str(skin.get("modelo", ""))
 	if modelo != "" and ResourceLoader.exists(modelo):
 		var cena: PackedScene = load(modelo)
@@ -94,6 +96,72 @@ func construir(skin: Dictionary) -> void:
 
 func atacar() -> void:
 	ataque_t = 0.0
+
+## Pisca (branco por padrão) quando leva um golpe.
+func piscar(cor := Color(1, 1, 1)) -> void:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(cor, 0.65)
+	var malhas := find_children("*", "MeshInstance3D", true, false)
+	for mi in malhas:
+		mi.material_overlay = m
+	scale = _escala_base * Vector3(1.12, 0.9, 1.12)
+	get_tree().create_timer(0.09).timeout.connect(func():
+		if not is_instance_valid(self):
+			return
+		scale = _escala_base
+		for mi in malhas:
+			if is_instance_valid(mi):
+				mi.material_overlay = null)
+
+## Sombra redonda no chão (ajuda muito a "assentar" o personagem no cenário).
+static func sombra(raio: float) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(raio * 2.0, raio * 2.0)
+	mi.mesh = q
+	mi.rotation_degrees.x = -90
+	mi.position.y = 0.04
+	if not _tex_cache.has("sombra"):
+		var g := Gradient.new()
+		g.set_color(0, Color(0, 0, 0, 0.5))
+		g.set_color(1, Color(0, 0, 0, 0.0))
+		var gt := GradientTexture2D.new()
+		gt.gradient = g
+		gt.fill = GradientTexture2D.FILL_RADIAL
+		gt.fill_from = Vector2(0.5, 0.5)
+		gt.fill_to = Vector2(1.0, 0.5)
+		gt.width = 64
+		gt.height = 64
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = gt
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_tex_cache["sombra"] = m
+	mi.material_override = _tex_cache["sombra"]
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+## Retrato 2D (para o HUD) feito com o desenho do rosto da skin.
+static func retrato(skin: Dictionary) -> ImageTexture:
+	var pal := {}
+	var p: Dictionary = skin.get("paleta", {})
+	for k in p:
+		pal[str(k)] = Dados.cor(p[k])
+	var cab: Dictionary = skin.get("cabeca", {})
+	var base_txt := str(cab.get("cor", "#f2c28c"))
+	var base: Color = pal[base_txt] if pal.has(base_txt) else Dados.cor(base_txt)
+	var linhas: Array = cab.get("frente", [])
+	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+	img.fill(base)
+	for y in min(8, linhas.size()):
+		var l := str(linhas[y])
+		for x in min(8, l.length()):
+			if pal.has(l[x]):
+				img.set_pixel(x, y, pal[l[x]])
+	img.resize(64, 64, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(img)
 
 func _process(delta: float) -> void:
 	if caido:

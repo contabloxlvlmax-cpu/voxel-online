@@ -2,7 +2,11 @@ extends Node3D
 ## Mundo do jogo: monta o mapa a partir de data/mapas/<mapa>.json (desenhado com letras),
 ## cria heróis, monstros, efeitos e o HUD.
 
-const OFFSET_CAMERA := Vector3(0, 16.5, 12.5)
+## Câmera isométrica em diagonal (45°), como na referência.
+const CAM_GIRO := 45.0
+const CAM_INCLINACAO := 52.0
+const CAM_DISTANCIA := 19.0
+var OFFSET_CAMERA := Basis(Vector3.UP, deg_to_rad(CAM_GIRO)) * Vector3(0, sin(deg_to_rad(CAM_INCLINACAO)), cos(deg_to_rad(CAM_INCLINACAO))) * CAM_DISTANCIA
 
 var mapa: Dictionary = {}
 var jogador_local: Jogador = null
@@ -18,6 +22,14 @@ var missao_qtd := 0
 var _prox_id := 1
 var _t_envio := 0.0
 var _t_monstros := 0.0
+var montador: MontadorMapa
+var ouro := 0
+var alvo_atual: Inimigo = null
+var alvo_t := 0.0
+var _vagalumes: CPUParticles3D
+var _seta: Node3D
+var _seta_rotulo: Label3D
+var _tremor := 0.0
 
 func _ready() -> void:
 	Rede.mundo = self
@@ -26,9 +38,19 @@ func _ready() -> void:
 		mapa = Dados.mapas.values()[0]
 	missao = mapa.get("missao", {})
 	_ambiente(str(mapa.get("ambiente", "noite")))
-	_montar_mapa()
+	montador = MontadorMapa.new()
+	montador.montar(self, mapa)
+	spawn_jogador = montador.spawn_jogador
+	spawns_monstros = montador.spawns_monstros
+	for p in montador.npcs:
+		_npc(p)
+	if Rede.modo != "servidor":
+		for p in montador.feixes:
+			_feixe(p)
+		_criar_vagalumes()
+		_criar_seta()
 	camera = Camera3D.new()
-	camera.fov = 40
+	camera.fov = 36
 	add_child(camera)
 	camera.position = spawn_jogador + OFFSET_CAMERA
 	camera.look_at(spawn_jogador)
@@ -126,6 +148,15 @@ func _process(delta: float) -> void:
 	if jogador_local:
 		var alvo := jogador_local.global_position + OFFSET_CAMERA
 		camera.global_position = camera.global_position.lerp(alvo, min(1.0, delta * 6.0))
+		if _tremor > 0.0:
+			_tremor = max(0.0, _tremor - delta)
+			camera.global_position += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * _tremor * 0.35
+		if _vagalumes:
+			_vagalumes.global_position = jogador_local.global_position + Vector3(0, 1.2, 0)
+		_atualizar_seta()
+		alvo_t -= delta
+		if alvo_t <= 0.0 or (alvo_atual and not is_instance_valid(alvo_atual)):
+			alvo_atual = null
 		_t_envio -= delta
 		if _t_envio <= 0.0:
 			_t_envio = 1.0 / 15.0
@@ -147,6 +178,7 @@ func _demo() -> void:
 		j.entrada = Vector2.ZERO
 		return
 	var d: Vector3 = alvo.global_position - j.global_position
+	j.entrada_mundo = true
 	if d.length() > j.alcance * 0.9:
 		j.entrada = Vector2(d.x, d.z).normalized()
 	else:
@@ -230,6 +262,11 @@ func abate_local(tipo: String, xp: int) -> void:
 	if jogador_local == null:
 		return
 	jogador_local.ganhar_xp(xp)
+	var dm: Dictionary = Dados.monstros.get(tipo, {})
+	var ganho := int(dm.get("ouro", max(1, xp / 4))) + randi_range(0, 2)
+	ouro += ganho
+	numero(jogador_local.global_position + Vector3(0.6, 2.2, 0), "+%d ouro" % ganho, Color(1, 0.85, 0.3))
+	efeito("faisca", jogador_local.global_position + Vector3(0, 1.0, 0), 0.6, Color(1, 0.85, 0.2), false)
 	if not missao.is_empty() and tipo in missao.get("alvos", []):
 		missao_qtd += 1
 		if missao_qtd >= int(missao.get("quantidade", 10)):
@@ -291,6 +328,12 @@ func acertar(atacante: Jogador, i: Inimigo, dano: float, atordoa: float) -> void
 		Color(1, 0.8, 0.25) if crit else Color.WHITE, crit)
 	if atacante:
 		atacante.acertou(v)
+		if atacante == jogador_local:
+			alvo_atual = i
+			alvo_t = 6.0
+			if crit:
+				_tremor = 0.25
+	i.visual.piscar()
 	Rede.dano_em_inimigo(i.id, v, atordoa)
 
 func criar_projetil(autor: Jogador, origem: Vector3, dir: Vector3, h: Dictionary, dano: float, cor: Color) -> void:
@@ -439,301 +482,135 @@ func receber_chat(quem: String, texto: String) -> void:
 	if hud:
 		hud.adicionar_chat(quem, texto)
 
-# ---------- construção do mapa ----------
+# ---------- ambiente e detalhes visuais ----------
 
 func _ambiente(tipo: String) -> void:
-	var noite := tipo == "noite"
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#0f1530") if noite else Color("#87b5e8")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("#7a88c8") if noite else Color("#ffffff")
-	env.ambient_light_energy = 0.55 if noite else 0.55
-	var we := WorldEnvironment.new()
-	we.environment = env
-	add_child(we)
-	var sol := DirectionalLight3D.new()
-	sol.rotation_degrees = Vector3(-55, -35, 0)
-	sol.light_color = Color("#a8b8ff") if noite else Color("#fff1dc")
-	sol.light_energy = 0.45 if noite else 1.2
-	sol.shadow_enabled = true
-	add_child(sol)
+	MontadorMapa.ambiente(self, tipo)
 
-func _montar_mapa() -> void:
-	var linhas: Array = mapa.get("linhas", [])
-	var altura := linhas.size()
-	var largura := 0
-	for l in linhas:
-		largura = max(largura, str(l).length())
-	var origem := Vector3(-largura * 0.5, 0, -altura * 0.5)
-	var monstros_leg: Dictionary = mapa.get("monstros", {})
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 4321
-	var chao := []
-	var flores := []
-	for z in altura:
-		var linha := str(linhas[z])
-		for x in largura:
-			var ch := linha[x] if x < linha.length() else "."
-			var p := origem + Vector3(x + 0.5, 0, z + 0.5)
-			chao.append([p, _cor_chao(ch, rng, x, z)])
-			match ch:
-				",":
-					flores.append(p)
-				"T":
-					_arvore(p, rng)
-				"W":
-					_muro(p, rng)
-				"H":
-					_casa(p, rng)
-				"F":
-					_fonte(p)
-				"L":
-					_poste(p)
-				"~":
-					_solido(p + Vector3(0, 0.5, 0), Vector3(1, 1, 1))
-				"R":
-					_rocha(p, rng)
-				"C":
-					_cristal(p, rng)
-				"P":
-					spawn_jogador = p
-				"N":
-					_npc(p)
-				_:
-					if monstros_leg.has(ch):
-						spawns_monstros.append({"tipo": monstros_leg[ch], "pos": p})
-	_chao_multimesh(chao)
-	_flores(flores, rng)
-	var chao_col := StaticBody3D.new()
-	var cs := CollisionShape3D.new()
-	cs.shape = WorldBoundaryShape3D.new()
-	chao_col.add_child(cs)
-	add_child(chao_col)
-	var w := float(largura)
-	var h := float(altura)
-	_solido(Vector3(0, 1, origem.z - 0.5), Vector3(w + 2, 2, 1))
-	_solido(Vector3(0, 1, -origem.z + 0.5), Vector3(w + 2, 2, 1))
-	_solido(Vector3(origem.x - 0.5, 1, 0), Vector3(1, 2, h + 2))
-	_solido(Vector3(-origem.x + 0.5, 1, 0), Vector3(1, 2, h + 2))
+func _feixe(p: Vector3) -> void:
+	MontadorMapa.feixe(self, p)
 
-func _cor_chao(ch: String, rng: RandomNumberGenerator, x: int, z: int) -> Color:
-	var j := rng.randf_range(-0.04, 0.04)
-	match ch:
-		"#", "H", "F", "L", "N", "P":
-			var base := Color("#7e8594") if (x + z) % 2 == 0 else Color("#6e7584")
-			return base.lightened(j)
-		"=":
-			return Color("#8a6a44").lightened(j)
-		"~":
-			return Color("#2f6ab8").lightened(j * 0.5)
-		",":
-			return Color("#3f7a30").lightened(j)
-	return Color("#4f8a3a").lightened(j)
-
-func _chao_multimesh(chao: Array) -> void:
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
+func _criar_vagalumes() -> void:
+	var v := CPUParticles3D.new()
+	v.amount = 70
+	v.lifetime = 5.0
+	v.preprocess = 5.0
+	v.local_coords = false
+	v.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	v.emission_box_extents = Vector3(15, 1.6, 15)
+	v.direction = Vector3(0, 1, 0)
+	v.spread = 180.0
+	v.gravity = Vector3.ZERO
+	v.initial_velocity_min = 0.1
+	v.initial_velocity_max = 0.45
 	var bm := BoxMesh.new()
-	bm.size = Vector3(1, 0.4, 1)
-	mm.mesh = bm
-	mm.instance_count = chao.size()
-	for k in chao.size():
-		mm.set_instance_transform(k, Transform3D(Basis(), chao[k][0] + Vector3(0, -0.2, 0)))
-		mm.set_instance_color(k, chao[k][1])
-	var mmi := MultiMeshInstance3D.new()
-	mmi.multimesh = mm
+	bm.size = Vector3(0.07, 0.07, 0.07)
 	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.vertex_color_use_as_albedo = true
-	m.roughness = 1.0
-	mmi.material_override = m
-	add_child(mmi)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bm.material = m
+	v.mesh = bm
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 0.4, 0.0))
+	g.set_color(1, Color(1, 1, 0.4, 0.0))
+	g.add_point(0.3, Color(0.85, 1.0, 0.35, 1.0))
+	g.add_point(0.7, Color(1.0, 0.95, 0.4, 1.0))
+	v.color_ramp = g
+	add_child(v)
+	_vagalumes = v
 
-func _flores(lista: Array, rng: RandomNumberGenerator) -> void:
-	var cores := [Color("#e04a5a"), Color("#f0d040"), Color("#7aa0ff"), Color("#f0f0f0")]
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.14, 0.14, 0.14)
-	mm.mesh = bm
-	mm.instance_count = lista.size() * 3
-	var k := 0
-	for p in lista:
-		for n in 3:
-			var off := Vector3(rng.randf_range(-0.4, 0.4), 0.08, rng.randf_range(-0.4, 0.4))
-			mm.set_instance_transform(k, Transform3D(Basis(), p + off))
-			mm.set_instance_color(k, cores[rng.randi() % cores.size()])
-			k += 1
-	var mmi := MultiMeshInstance3D.new()
-	mmi.multimesh = mm
-	var m := StandardMaterial3D.new()
-	m.vertex_color_use_as_albedo = true
-	mmi.material_override = m
-	add_child(mmi)
-
-func _caixa(pai: Node3D, pos: Vector3, tam: Vector3, cor: Color, brilho := false) -> MeshInstance3D:
+## Seta no chão apontando para a missão (com a distância), como na referência.
+func _criar_seta() -> void:
+	_seta = Node3D.new()
 	var mi := MeshInstance3D.new()
-	var b := BoxMesh.new()
-	b.size = tam
-	mi.mesh = b
-	mi.material_override = Dados.mat(cor, brilho)
-	mi.position = pos
-	pai.add_child(mi)
-	return mi
-
-func _solido(pos: Vector3, tam: Vector3) -> void:
-	var sb := StaticBody3D.new()
-	var cs := CollisionShape3D.new()
-	var bs := BoxShape3D.new()
-	bs.size = tam
-	cs.shape = bs
-	sb.add_child(cs)
-	add_child(sb)
-	sb.global_position = pos
-
-func _no(p: Vector3) -> Node3D:
-	var n := Node3D.new()
-	add_child(n)
-	n.global_position = p
-	return n
-
-func _arvore(p: Vector3, rng: RandomNumberGenerator) -> void:
-	var n := _no(p + Vector3(rng.randf_range(-0.2, 0.2), 0, rng.randf_range(-0.2, 0.2)))
-	n.rotation.y = rng.randf() * TAU
-	var esc := rng.randf_range(0.8, 1.25)
-	n.scale = Vector3(esc, esc, esc)
-	_caixa(n, Vector3(0, 0.45, 0), Vector3(0.3, 0.9, 0.3), Color("#5a3a22"))
-	var verde := Color("#2f6a34").lightened(rng.randf_range(-0.1, 0.1))
-	if rng.randf() < 0.55:
-		var tam := [1.5, 1.1, 0.7, 0.3]
-		for k in 4:
-			_caixa(n, Vector3(0, 1.0 + k * 0.5, 0), Vector3(tam[k], 0.5, tam[k]), verde.darkened(k * 0.06))
-	else:
-		_caixa(n, Vector3(0, 1.5, 0), Vector3(1.4, 1.1, 1.4), verde)
-		_caixa(n, Vector3(0.35, 2.15, 0.1), Vector3(0.8, 0.5, 0.8), verde.lightened(0.08))
-		_caixa(n, Vector3(-0.4, 1.2, -0.3), Vector3(0.7, 0.6, 0.7), verde.darkened(0.08))
-	_solido(p + Vector3(0, 1, 0), Vector3(0.5, 2, 0.5))
-
-func _muro(p: Vector3, rng: RandomNumberGenerator) -> void:
-	var n := _no(p)
-	_caixa(n, Vector3(0, 0.7, 0), Vector3(1, 1.4, 1), Color("#5f6472").lightened(rng.randf_range(-0.06, 0.06)))
-	_caixa(n, Vector3(0, 1.5, 0), Vector3(1.06, 0.2, 1.06), Color("#4c505c"))
-	_solido(p + Vector3(0, 0.8, 0), Vector3(1, 1.6, 1))
-
-func _casa(p: Vector3, rng: RandomNumberGenerator) -> void:
-	var n := _no(p)
-	var parede := Color("#e6dcc2")
-	var madeira := Color("#5a3a22")
-	_caixa(n, Vector3(0, 0.9, 0), Vector3(2.8, 1.8, 2.8), parede)
-	for sx in [-1, 1]:
-		for sz in [-1, 1]:
-			_caixa(n, Vector3(sx * 1.36, 0.9, sz * 1.36), Vector3(0.18, 1.8, 0.18), madeira)
-	_caixa(n, Vector3(0, 1.8, 0), Vector3(2.9, 0.16, 2.9), madeira)
-	var tetos := [Color("#b8402e"), Color("#3a5aa8"), Color("#4a8a4a"), Color("#8a4ab0")]
-	var cor_teto: Color = tetos[rng.randi() % tetos.size()]
-	var teto := MeshInstance3D.new()
 	var pm := PrismMesh.new()
-	pm.size = Vector3(3.4, 1.3, 3.3)
-	teto.mesh = pm
-	teto.material_override = Dados.mat(cor_teto)
-	teto.position = Vector3(0, 2.52, 0)
-	n.add_child(teto)
-	_caixa(n, Vector3(0.9, 2.9, -0.6), Vector3(0.35, 0.8, 0.35), Color("#6a6f7c"))
-	_caixa(n, Vector3(0, 0.5, 1.41), Vector3(0.6, 1.0, 0.06), madeira)
-	var janela := Color("#ffd37a")
-	_caixa(n, Vector3(-0.85, 1.1, 1.41), Vector3(0.45, 0.45, 0.06), janela, true)
-	_caixa(n, Vector3(0.85, 1.1, 1.41), Vector3(0.45, 0.45, 0.06), janela, true)
-	_caixa(n, Vector3(1.41, 1.1, 0), Vector3(0.06, 0.45, 0.45), janela, true)
-	_caixa(n, Vector3(-1.41, 1.1, 0), Vector3(0.06, 0.45, 0.45), janela, true)
-	_solido(p + Vector3(0, 1, 0), Vector3(3, 2, 3))
+	pm.size = Vector3(0.55, 0.6, 0.08)
+	mi.mesh = pm
+	mi.rotation_degrees = Vector3(-90, 0, 0)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.85, 0.2)
+	mi.material_override = m
+	_seta.add_child(mi)
+	_seta_rotulo = Label3D.new()
+	_seta_rotulo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_seta_rotulo.no_depth_test = true
+	_seta_rotulo.font_size = 30
+	_seta_rotulo.outline_size = 10
+	_seta_rotulo.pixel_size = 0.006
+	_seta_rotulo.modulate = Color(1.0, 0.9, 0.4)
+	add_child(_seta_rotulo)
+	add_child(_seta)
 
-func _fonte(p: Vector3) -> void:
-	var n := _no(p)
-	var base := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 1.4
-	c.bottom_radius = 1.5
-	c.height = 0.5
-	c.radial_segments = 12
-	base.mesh = c
-	base.material_override = Dados.mat(Color("#8a90a0"))
-	base.position.y = 0.25
-	n.add_child(base)
-	var agua := MeshInstance3D.new()
-	var ca := CylinderMesh.new()
-	ca.top_radius = 1.2
-	ca.bottom_radius = 1.2
-	ca.height = 0.1
-	ca.radial_segments = 12
-	agua.mesh = ca
-	agua.material_override = Dados.mat(Color("#3aa0f0"), true)
-	agua.position.y = 0.48
-	n.add_child(agua)
-	_caixa(n, Vector3(0, 1.0, 0), Vector3(0.4, 1.1, 0.4), Color("#9aa0b0"))
-	_caixa(n, Vector3(0, 1.6, 0), Vector3(0.8, 0.15, 0.8), Color("#9aa0b0"))
-	_caixa(n, Vector3(0, 1.75, 0), Vector3(0.5, 0.12, 0.5), Color("#7ad8ff"), true)
-	var luz := OmniLight3D.new()
-	luz.light_color = Color("#7ad8ff")
-	luz.omni_range = 6.0
-	luz.light_energy = 1.2
-	luz.position.y = 1.8
-	n.add_child(luz)
-	var sb := StaticBody3D.new()
-	var cs := CollisionShape3D.new()
-	var cil := CylinderShape3D.new()
-	cil.radius = 1.5
-	cil.height = 1.0
-	cs.shape = cil
-	sb.add_child(cs)
-	n.add_child(sb)
-	sb.position.y = 0.5
+func alvo_missao():
+	if not missao.is_empty():
+		var melhor = null
+		var md := 1e9
+		for i in inimigos.values():
+			if i.morto or not (i.tipo in missao.get("alvos", [])):
+				continue
+			var d: float = i.global_position.distance_to(jogador_local.global_position)
+			if d < md:
+				md = d
+				melhor = i
+		if melhor:
+			return melhor.global_position
+	if not npcs.is_empty():
+		return npcs[0]["no"].global_position
+	return null
 
-func _poste(p: Vector3) -> void:
-	var n := _no(p)
-	_caixa(n, Vector3(0, 1.1, 0), Vector3(0.12, 2.2, 0.12), Color("#2a2a32"))
-	_caixa(n, Vector3(0, 2.3, 0), Vector3(0.32, 0.36, 0.32), Color("#ffd27a"), true)
-	_caixa(n, Vector3(0, 2.52, 0), Vector3(0.4, 0.08, 0.4), Color("#2a2a32"))
-	var luz := OmniLight3D.new()
-	luz.light_color = Color("#ffc870")
-	luz.omni_range = 6.5
-	luz.light_energy = 1.4
-	luz.position.y = 2.2
-	n.add_child(luz)
-	_solido(p + Vector3(0, 1, 0), Vector3(0.3, 2, 0.3))
-
-func _rocha(p: Vector3, rng: RandomNumberGenerator) -> void:
-	var n := _no(p)
-	_caixa(n, Vector3(0, 0.35, 0), Vector3(0.9, 0.7, 0.8), Color("#7a7f8a"))
-	_caixa(n, Vector3(0.25, 0.8, 0.1), Vector3(0.5, 0.4, 0.5), Color("#6a6f7a"))
-	n.rotation.y = rng.randf() * TAU
-	_solido(p + Vector3(0, 0.5, 0), Vector3(0.9, 1, 0.9))
-
-func _cristal(p: Vector3, rng: RandomNumberGenerator) -> void:
-	var n := _no(p)
-	var cor := Color("#c070ff")
-	_caixa(n, Vector3(0, 0.6, 0), Vector3(0.35, 1.2, 0.35), cor, true).rotation.z = 0.15
-	_caixa(n, Vector3(0.3, 0.35, 0.1), Vector3(0.25, 0.7, 0.25), cor.lightened(0.2), true).rotation.z = -0.35
-	_caixa(n, Vector3(-0.25, 0.3, -0.15), Vector3(0.2, 0.6, 0.2), cor.darkened(0.1), true).rotation.x = 0.3
-	n.rotation.y = rng.randf() * TAU
-	_solido(p + Vector3(0, 0.6, 0), Vector3(0.7, 1.2, 0.7))
+func _atualizar_seta() -> void:
+	if _seta == null:
+		return
+	var alvo = alvo_missao()
+	if alvo == null:
+		_seta.visible = false
+		_seta_rotulo.visible = false
+		return
+	var d: Vector3 = alvo - jogador_local.global_position
+	d.y = 0
+	var dist := d.length()
+	var mostrar := dist > 5.0
+	_seta.visible = mostrar
+	_seta_rotulo.visible = mostrar
+	if not mostrar:
+		return
+	var dir := d.normalized()
+	_seta.global_position = jogador_local.global_position + dir * 1.7 + Vector3(0, 0.08, 0)
+	_seta.rotation.y = atan2(dir.x, dir.z)
+	_seta_rotulo.global_position = jogador_local.global_position + dir * 2.4 + Vector3(0, 0.5, 0)
+	_seta_rotulo.text = "%d m" % int(dist)
 
 func _npc(p: Vector3) -> void:
 	var dados: Dictionary = mapa.get("npcs", {}).get("N", {})
 	var v := PersonagemVoxel.new()
 	add_child(v)
 	v.global_position = p
+	v.rotation.y = deg_to_rad(CAM_GIRO)
 	v.construir(Dados.skins.get(str(dados.get("skin", "")), {}))
 	var lb := Label3D.new()
-	lb.text = "%s\n!" % dados.get("nome", "NPC")
+	lb.text = "%s\nMissões" % dados.get("nome", "NPC")
 	lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	lb.no_depth_test = true
-	lb.font_size = 34
+	lb.font_size = 32
 	lb.outline_size = 12
 	lb.pixel_size = 0.006
 	lb.modulate = Color(1, 0.85, 0.3)
-	lb.position.y = 2.4
+	lb.position.y = 2.35
 	v.add_child(lb)
-	_solido(p + Vector3(0, 1, 0), Vector3(0.6, 2, 0.6))
+	var marca := Label3D.new()
+	marca.text = "!"
+	marca.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	marca.no_depth_test = true
+	marca.font_size = 90
+	marca.outline_size = 16
+	marca.pixel_size = 0.006
+	marca.modulate = Color(1, 0.8, 0.1)
+	marca.position.y = 3.0
+	v.add_child(marca)
+	var tw := marca.create_tween().set_loops()
+	tw.tween_property(marca, "position:y", 3.25, 0.6).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(marca, "position:y", 3.0, 0.6).set_trans(Tween.TRANS_SINE)
+	montador._solido(p + Vector3(0, 1, 0), Vector3(0.6, 2, 0.6))
 	npcs.append({"no": v, "dados": dados})

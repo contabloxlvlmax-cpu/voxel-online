@@ -7,6 +7,7 @@ var remoto := false
 var mundo: Node = null
 var nome := "Herói"
 var classe: Dictionary = {}
+var skin_usada := ""
 var visual: PersonagemVoxel
 var rotulo: Label3D
 
@@ -28,6 +29,7 @@ var recargas := {"atacar": 0.0, "hab1": 0.0, "hab2": 0.0, "hab3": 0.0, "suprema"
 var recargas_max := {"atacar": 0.6, "hab1": 1.0, "hab2": 1.0, "hab3": 1.0, "suprema": 1.0, "esquiva": 3.0, "pocao": 6.0}
 var buffs: Array = []
 var entrada := Vector2.ZERO
+var entrada_mundo := false  # true: "entrada" já está em X/Z do mundo (modo demo)
 var combo := 0
 var combo_t := 0.0
 var golpes := 0
@@ -56,10 +58,12 @@ func configurar(c: Dictionary, n: String, skin_id := "") -> void:
 	_recalcular()
 	hp = hp_max
 	mp = mp_max
+	add_child(PersonagemVoxel.sombra(0.55))
 	visual = PersonagemVoxel.new()
 	add_child(visual)
 	if skin_id == "" or not Dados.skins.has(skin_id):
 		skin_id = str(c.get("skin", ""))
+	skin_usada = skin_id
 	visual.construir(Dados.skins.get(skin_id, {}))
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
@@ -110,6 +114,12 @@ func _physics_process(delta: float) -> void:
 	if tecl.length() > 0.1:
 		e = tecl
 	var dir := Vector3(e.x, 0, e.y)
+	if not entrada_mundo and mundo.camera:
+		# O joystick segue o ângulo da câmera isométrica.
+		var b: Basis = mundo.camera.global_transform.basis
+		var direita := Vector3(b.x.x, 0, b.x.z).normalized()
+		var frente_cam := Vector3(-b.z.x, 0, -b.z.z).normalized()
+		dir = direita * e.x + frente_cam * (-e.y)
 	if dir.length() > 1.0:
 		dir = dir.normalized()
 	if _investida_t > 0.0:
@@ -252,6 +262,7 @@ func levar_dano(valor: float) -> void:
 		return
 	valor *= 1.0 - _mult("reducao")
 	hp -= valor
+	visual.piscar(Color(1, 0.3, 0.3))
 	_t_combate = 5.0
 	mundo.numero(global_position + Vector3(0, 2.0, 0), str(int(round(valor))), Color(1, 0.35, 0.3))
 	if hp <= 0.0:

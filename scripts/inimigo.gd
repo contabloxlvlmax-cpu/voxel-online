@@ -52,6 +52,7 @@ func configurar(t: String, d: Dictionary) -> void:
 	var skin: Dictionary = Dados.skins.get(str(d.get("skin", "")), {})
 	var esc := float(skin.get("escala", 1.0))
 	_altura = 1.95 * esc
+	add_child(PersonagemVoxel.sombra(0.5 * esc))
 	visual = PersonagemVoxel.new()
 	add_child(visual)
 	visual.construir(skin)
