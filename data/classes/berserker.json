@@ -18,7 +18,8 @@
   "velocidade": 5.0,
   "alcance": 1.8,
   "ataque": "corpo",
-  "recarga_ataque": 0.75
+  "recarga_ataque": 0.75,
+  "cor_corte": "#ff9a6a"
  },
  "habilidades": [
   {
@@ -29,7 +30,8 @@
    "dano": 1.4,
    "custo_mp": 10,
    "recarga": 5,
-   "cor": "#ff5a3a"
+   "cor": "#ff5a3a",
+   "efeito": "giro"
   },
   {
    "nome": "Salto Esmagador",
@@ -41,7 +43,8 @@
    "dano_impacto": 1.8,
    "custo_mp": 14,
    "recarga": 9,
-   "cor": "#ff8a3a"
+   "cor": "#ff8a3a",
+   "efeito": "salto"
   },
   {
    "nome": "Rugido",
@@ -54,7 +57,8 @@
    "duracao": 6,
    "custo_mp": 12,
    "recarga": 15,
-   "cor": "#ffb03a"
+   "cor": "#ffb03a",
+   "efeito": "aura"
   }
  ],
  "suprema": {
@@ -69,6 +73,7 @@
   "duracao": 8,
   "custo_mp": 30,
   "recarga": 45,
-  "cor": "#ff3030"
+  "cor": "#ff3030",
+  "efeito": "aura"
  }
 }

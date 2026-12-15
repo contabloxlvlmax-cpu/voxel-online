@@ -177,23 +177,23 @@ func _recompensa(tipo: String, xp: int) -> void:
 		mundo.abate_local(tipo, xp)
 
 # ---- efeitos visuais (só aparência) ----
-func efeito(tipo: String, pos: Vector3, raio: float, cor: Color) -> void:
+func efeito(tipo: String, pos: Vector3, raio: float, cor: Color, dir := Vector3.ZERO, dur := 0.0, peer := 0) -> void:
 	if online():
-		rpc("_efeito", tipo, pos, raio, cor)
+		rpc("_efeito", tipo, pos, raio, cor, dir, dur, peer)
 
 @rpc("any_peer", "unreliable")
-func _efeito(tipo: String, pos: Vector3, raio: float, cor: Color) -> void:
+func _efeito(tipo: String, pos: Vector3, raio: float, cor: Color, dir: Vector3, dur: float, peer: int) -> void:
 	if mundo:
-		mundo.efeito(tipo, pos, raio, cor, false)
+		mundo.efeito_remoto(tipo, pos, raio, cor, dir, clampf(dur, 0.0, 20.0), peer)
 
-func projetil_visual(origem: Vector3, dir: Vector3, vel: float, alcance: float, tamanho: float, cor: Color) -> void:
+func projetil_visual(origem: Vector3, dir: Vector3, vel: float, alcance: float, tamanho: float, cor: Color, visual := "orbe") -> void:
 	if online():
-		rpc("_projetil", origem, dir, vel, alcance, tamanho, cor)
+		rpc("_projetil", origem, dir, vel, alcance, tamanho, cor, visual)
 
 @rpc("any_peer", "unreliable")
-func _projetil(origem: Vector3, dir: Vector3, vel: float, alcance: float, tamanho: float, cor: Color) -> void:
+func _projetil(origem: Vector3, dir: Vector3, vel: float, alcance: float, tamanho: float, cor: Color, visual: String) -> void:
 	if mundo:
-		mundo.criar_projetil_visual(origem, dir, vel, alcance, tamanho, cor)
+		mundo.criar_projetil_visual(origem, dir, vel, alcance, tamanho, cor, visual)
 
 # ---- chat ----
 func chat(texto: String) -> void:

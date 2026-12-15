@@ -30,6 +30,7 @@ var _vagalumes: CPUParticles3D
 var _seta: Node3D
 var _seta_rotulo: Label3D
 var _tremor := 0.0
+var fx: Efeitos
 
 func _ready() -> void:
 	Rede.mundo = self
@@ -38,6 +39,9 @@ func _ready() -> void:
 		mapa = Dados.mapas.values()[0]
 	missao = mapa.get("missao", {})
 	_ambiente(str(mapa.get("ambiente", "noite")))
+	fx = Efeitos.new()
+	fx.mundo = self
+	add_child(fx)
 	montador = MontadorMapa.new()
 	montador.montar(self, mapa)
 	spawn_jogador = montador.spawn_jogador
@@ -334,6 +338,7 @@ func acertar(atacante: Jogador, i: Inimigo, dano: float, atordoa: float) -> void
 			if crit:
 				_tremor = 0.25
 	i.visual.piscar()
+	efeito("impacto", i.global_position + Vector3(0, i._altura * 0.5, 0), 0.4, Color(1, 0.9, 0.6) if not crit else Color(1, 0.6, 0.2), false)
 	Rede.dano_em_inimigo(i.id, v, atordoa)
 
 func criar_projetil(autor: Jogador, origem: Vector3, dir: Vector3, h: Dictionary, dano: float, cor: Color) -> void:
@@ -349,11 +354,12 @@ func criar_projetil(autor: Jogador, origem: Vector3, dir: Vector3, h: Dictionary
 	p.perfura = bool(h.get("perfura", false))
 	p.atordoa = float(h.get("atordoa", 0.0))
 	p.cor = cor
+	p.visual = str(h.get("visual", "orbe"))
 	add_child(p)
 	p.global_position = origem
-	Rede.projetil_visual(origem, dir, p.vel, p.alcance, p.tamanho, cor)
+	Rede.projetil_visual(origem, dir, p.vel, p.alcance, p.tamanho, cor, p.visual)
 
-func criar_projetil_visual(origem: Vector3, dir: Vector3, vel: float, alcance: float, tamanho: float, cor: Color) -> void:
+func criar_projetil_visual(origem: Vector3, dir: Vector3, vel: float, alcance: float, tamanho: float, cor: Color, visual := "orbe") -> void:
 	if Rede.modo == "servidor":
 		return
 	var p := Projetil.new()
@@ -363,88 +369,27 @@ func criar_projetil_visual(origem: Vector3, dir: Vector3, vel: float, alcance: f
 	p.alcance = alcance
 	p.tamanho = tamanho
 	p.cor = cor
+	p.visual = visual
 	add_child(p)
 	p.global_position = origem
 
 # ---------- efeitos ----------
 
-func efeito(tipo: String, pos: Vector3, raio: float, cor: Color, transmitir := true) -> void:
+## Toca um efeito visual (veja scripts/efeitos.gd). Com transmitir = true, os outros jogadores também veem.
+## alvo = herói que o efeito acompanha (auras/escudos).
+func efeito(tipo: String, pos: Vector3, raio: float, cor: Color, transmitir := true, dir := Vector3.ZERO, dur := 0.0, alvo: Node3D = null) -> void:
 	if transmitir:
-		Rede.efeito(tipo, pos, raio, cor)
-	if Rede.modo == "servidor":
+		var peer := 0
+		if alvo is Jogador:
+			peer = alvo.peer_id
+		Rede.efeito(tipo, pos, raio, cor, dir, dur, peer)
+	if Rede.modo == "servidor" or fx == null:
 		return
-	match tipo:
-		"anel":
-			_disco(Vector3(pos.x, 0.06, pos.z), raio, cor, 0.45)
-		"corte":
-			_disco(pos, raio, Color(cor, 0.7), 0.18)
-		"aura":
-			_coluna(pos, raio, 2.2, cor, 0.6)
-		"coluna":
-			_coluna(pos, raio, 6.0, cor, 1.2)
-		"faisca":
-			_faiscas(pos, cor, 8)
+	fx.tocar(tipo, pos, raio, cor, dir, dur, alvo)
 
-func _mat_efeito(cor: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(cor, 0.75)
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return m
-
-func _disco(pos: Vector3, raio: float, cor: Color, dur: float) -> void:
-	var mi := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 1.0
-	c.bottom_radius = 1.0
-	c.height = 0.05
-	c.radial_segments = 24
-	mi.mesh = c
-	var m := _mat_efeito(cor)
-	mi.material_override = m
-	add_child(mi)
-	mi.global_position = pos
-	mi.scale = Vector3(raio * 0.3, 1, raio * 0.3)
-	var tw := create_tween().set_parallel()
-	tw.tween_property(mi, "scale", Vector3(raio, 1, raio), dur).set_ease(Tween.EASE_OUT)
-	tw.tween_property(m, "albedo_color:a", 0.0, dur)
-	tw.chain().tween_callback(mi.queue_free)
-
-func _coluna(pos: Vector3, raio: float, altura: float, cor: Color, dur: float) -> void:
-	var mi := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = raio * 0.6
-	c.bottom_radius = raio
-	c.height = altura
-	c.radial_segments = 16
-	c.cap_top = false
-	c.cap_bottom = false
-	mi.mesh = c
-	var m := _mat_efeito(cor)
-	m.albedo_color.a = 0.45
-	mi.material_override = m
-	add_child(mi)
-	mi.global_position = pos + Vector3(0, altura * 0.5, 0)
-	var tw := create_tween().set_parallel()
-	tw.tween_property(mi, "rotation:y", PI, dur)
-	tw.tween_property(m, "albedo_color:a", 0.0, dur)
-	tw.chain().tween_callback(mi.queue_free)
-
-func _faiscas(pos: Vector3, cor: Color, n: int) -> void:
-	for k in n:
-		var mi := MeshInstance3D.new()
-		var b := BoxMesh.new()
-		b.size = Vector3(0.12, 0.12, 0.12)
-		mi.mesh = b
-		mi.material_override = Dados.mat(cor, true)
-		add_child(mi)
-		mi.global_position = pos
-		var alvo := pos + Vector3(randf_range(-1, 1), randf_range(0.2, 1.2), randf_range(-1, 1))
-		var tw := create_tween().set_parallel()
-		tw.tween_property(mi, "global_position", alvo, 0.35)
-		tw.tween_property(mi, "scale", Vector3(0.05, 0.05, 0.05), 0.35)
-		tw.chain().tween_callback(mi.queue_free)
+func efeito_remoto(tipo: String, pos: Vector3, raio: float, cor: Color, dir: Vector3, dur: float, peer: int) -> void:
+	var alvo: Node3D = jogadores.get(peer) if peer != 0 else null
+	efeito(tipo, pos, raio, cor, false, dir, dur, alvo)
 
 func numero(pos: Vector3, texto: String, cor: Color, grande := false) -> void:
 	if Rede.modo == "servidor":

@@ -18,7 +18,8 @@
   "velocidade": 5.8,
   "alcance": 1.5,
   "ataque": "corpo",
-  "recarga_ataque": 0.45
+  "recarga_ataque": 0.45,
+  "cor_corte": "#d0a0ff"
  },
  "habilidades": [
   {
@@ -29,7 +30,8 @@
    "dano": 1.6,
    "custo_mp": 10,
    "recarga": 6,
-   "cor": "#9a6aff"
+   "cor": "#9a6aff",
+   "efeito": "rastro"
   },
   {
    "nome": "Lâminas Giratórias",
@@ -39,7 +41,8 @@
    "dano": 1.5,
    "custo_mp": 12,
    "recarga": 5,
-   "cor": "#c0a0ff"
+   "cor": "#c0a0ff",
+   "efeito": "giro"
   },
   {
    "nome": "Véu",
@@ -52,7 +55,8 @@
    "duracao": 5,
    "custo_mp": 12,
    "recarga": 14,
-   "cor": "#6a4aaa"
+   "cor": "#6a4aaa",
+   "efeito": "aura"
   }
  ],
  "suprema": {
@@ -66,7 +70,8 @@
   "intervalo": 0.2,
   "custo_mp": 35,
   "recarga": 40,
-  "cor": "#e070ff"
+  "cor": "#e070ff",
+  "efeito": "cortes"
  },
  "skins": [
   "sombra",

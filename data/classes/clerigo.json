@@ -18,7 +18,8 @@
   "velocidade": 4.8,
   "alcance": 1.7,
   "ataque": "corpo",
-  "recarga_ataque": 0.7
+  "recarga_ataque": 0.7,
+  "cor_corte": "#fff0a0"
  },
  "habilidades": [
   {
@@ -28,7 +29,8 @@
    "cura": 0.35,
    "custo_mp": 20,
    "recarga": 8,
-   "cor": "#fff2a0"
+   "cor": "#fff2a0",
+   "efeito": "cura"
   },
   {
    "nome": "Martelo Sagrado",
@@ -41,7 +43,8 @@
    "tamanho": 0.35,
    "custo_mp": 12,
    "recarga": 6,
-   "cor": "#ffe060"
+   "cor": "#ffe060",
+   "visual": "martelo"
   },
   {
    "nome": "Bênção",
@@ -53,7 +56,8 @@
    "duracao": 8,
    "custo_mp": 15,
    "recarga": 16,
-   "cor": "#fff6c0"
+   "cor": "#fff6c0",
+   "efeito": "escudo"
   }
  ],
  "suprema": {
@@ -65,6 +69,7 @@
   "cura": 1.0,
   "custo_mp": 40,
   "recarga": 50,
-  "cor": "#fff6c0"
+  "cor": "#fff6c0",
+  "efeito": "milagre"
  }
 }

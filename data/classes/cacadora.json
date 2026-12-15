@@ -19,7 +19,8 @@
   "alcance": 10,
   "ataque": "projetil",
   "recarga_ataque": 0.55,
-  "cor_projetil": "#f0e0a0"
+  "cor_projetil": "#f0e0a0",
+  "visual_projetil": "flecha"
  },
  "habilidades": [
   {
@@ -32,7 +33,8 @@
    "alcance": 14,
    "custo_mp": 10,
    "recarga": 5,
-   "cor": "#ffe08a"
+   "cor": "#ffe08a",
+   "visual": "flecha"
   },
   {
    "nome": "Chuva de Flechas",
@@ -45,7 +47,8 @@
    "intervalo": 0.3,
    "custo_mp": 15,
    "recarga": 9,
-   "cor": "#a8ff7a"
+   "cor": "#a8ff7a",
+   "efeito": "chuva_flechas"
   },
   {
    "nome": "Salto para Trás",
@@ -56,7 +59,8 @@
    "dano": 0,
    "custo_mp": 6,
    "recarga": 6,
-   "cor": "#9ad0ff"
+   "cor": "#9ad0ff",
+   "efeito": "rastro"
   }
  ],
  "suprema": {
@@ -70,6 +74,7 @@
   "duracao": 8,
   "custo_mp": 30,
   "recarga": 45,
-  "cor": "#e0ff8a"
+  "cor": "#e0ff8a",
+  "efeito": "aura"
  }
 }

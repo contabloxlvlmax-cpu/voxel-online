@@ -127,6 +127,39 @@ Nesses campos:
 - `atordoa` é a duração do atordoamento, em segundos.
 - Dá para misturar: uma `area` com `cura` e `buff`, por exemplo.
 
+### Efeitos visuais (sem programar)
+
+Cada habilidade pode escolher o efeito que aparece na tela com o campo `"efeito"`, e a cor dele vem do campo `"cor"`:
+
+| efeito | como fica |
+|---|---|
+| `giro` | redemoinho de cortes em volta do herói |
+| `onda` | anel de choque que se espalha pelo chão |
+| `explosao` | bola de fogo com fumaça e tremor de tela |
+| `gelo` | espinhos de cristal saindo do chão |
+| `chuva` | meteoros caindo na área |
+| `chuva_flechas` | flechas caindo do céu |
+| `salto` | herói pula em arco e racha o chão ao cair |
+| `rastro` | rastro de vento atrás do herói |
+| `teleporte` | some numa coluna de luz e reaparece |
+| `cura` | partículas subindo + cruz de luz |
+| `aura` | aura que acompanha o herói enquanto o buff dura |
+| `escudo` | domo de energia em volta do herói |
+| `milagre` | pilar de luz enorme + cruzes |
+| `cortes` | vários cortes rápidos em volta (Mil Cortes) |
+
+Para projéteis, o campo `"visual"` escolhe o formato: `fogo`, `flecha`, `martelo`, `arcano` ou `orbe`.
+O ataque básico usa `stats.visual_projetil` (classes que atiram) ou `stats.cor_corte` (cor do corte corpo a corpo).
+A suprema sempre ganha um clarão na tela e tremor extra.
+
+Exemplo:
+```json
+{"tipo": "area", "nome": "Nova de Gelo", "raio": 4, "dano": 1.4, "atordoa": 1.5,
+ "efeito": "gelo", "cor": "#8fdcff", "custo_mp": 20, "recarga": 8}
+```
+
+Os efeitos ficam todos em `scripts/efeitos.gd`. Para criar um novo, faça uma função nova e acrescente o nome dela no `match` de `tocar()`.
+
 ---
 
 ## 5. Criar um MONSTRO

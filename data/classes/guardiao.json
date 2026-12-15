@@ -18,7 +18,8 @@
   "velocidade": 4.6,
   "alcance": 1.7,
   "ataque": "corpo",
-  "recarga_ataque": 0.65
+  "recarga_ataque": 0.65,
+  "cor_corte": "#bcd4ff"
  },
  "habilidades": [
   {
@@ -30,7 +31,8 @@
    "atordoa": 1.5,
    "custo_mp": 10,
    "recarga": 6,
-   "cor": "#7aa8ff"
+   "cor": "#7aa8ff",
+   "efeito": "onda"
   },
   {
    "nome": "Investida",
@@ -40,7 +42,8 @@
    "dano": 1.5,
    "custo_mp": 12,
    "recarga": 8,
-   "cor": "#ffd27a"
+   "cor": "#ffd27a",
+   "efeito": "rastro"
   },
   {
    "nome": "Muralha",
@@ -52,7 +55,8 @@
    "duracao": 5,
    "custo_mp": 15,
    "recarga": 14,
-   "cor": "#c0d8ff"
+   "cor": "#c0d8ff",
+   "efeito": "escudo"
   }
  ],
  "suprema": {
@@ -66,7 +70,8 @@
   "duracao": 8,
   "custo_mp": 30,
   "recarga": 45,
-  "cor": "#ffe08a"
+  "cor": "#ffe08a",
+  "efeito": "aura"
  },
  "skins": [
   "guardiao",

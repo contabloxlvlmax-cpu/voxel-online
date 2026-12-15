@@ -19,7 +19,8 @@
   "alcance": 9,
   "ataque": "projetil",
   "recarga_ataque": 0.7,
-  "cor_projetil": "#b070ff"
+  "cor_projetil": "#b070ff",
+  "visual_projetil": "arcano"
  },
  "habilidades": [
   {
@@ -33,7 +34,8 @@
    "tamanho": 0.4,
    "custo_mp": 15,
    "recarga": 4,
-   "cor": "#ff7a2a"
+   "cor": "#ff7a2a",
+   "visual": "fogo"
   },
   {
    "nome": "Nova Gélida",
@@ -44,7 +46,8 @@
    "atordoa": 2.0,
    "custo_mp": 20,
    "recarga": 10,
-   "cor": "#7ad8ff"
+   "cor": "#7ad8ff",
+   "efeito": "gelo"
   },
   {
    "nome": "Piscar",
@@ -54,7 +57,8 @@
    "dano": 0,
    "custo_mp": 10,
    "recarga": 7,
-   "cor": "#c090ff"
+   "cor": "#c090ff",
+   "efeito": "teleporte"
   }
  ],
  "suprema": {
@@ -68,7 +72,8 @@
   "intervalo": 0.35,
   "custo_mp": 50,
   "recarga": 40,
-  "cor": "#b070ff"
+  "cor": "#b070ff",
+  "efeito": "chuva"
  },
  "skins": [
   "arcanista",

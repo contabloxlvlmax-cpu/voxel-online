@@ -38,6 +38,7 @@ var janela: PanelContainer
 var lb_janela_titulo: Label
 var lb_janela: Label
 var _aviso_t := 0.0
+var _tela_flash: ColorRect
 var _chat: Array = []
 var _relogio := 20.0 * 60.0 + 55.0
 
@@ -106,6 +107,11 @@ func _ready() -> void:
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	raiz.theme = UI.tema()
 	add_child(raiz)
+	_tela_flash = ColorRect.new()
+	_tela_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_tela_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tela_flash.color = Color(1, 1, 1, 0)
+	raiz.add_child(_tela_flash)
 	controles = ControlesToque.new()
 	raiz.add_child(controles)
 	controles.acao.connect(func(n): if jogador: jogador.usar(n))
@@ -372,6 +378,12 @@ func ligar(j: Jogador) -> void:
 	retrato.tex = PersonagemVoxel.retrato(Dados.skins.get(skin_id, {}))
 	retrato.cor = Dados.cor(j.classe.get("cor", "#888888"))
 	retrato.queue_redraw()
+
+## Clarão rápido na tela (usado pelas supremas).
+func flash(cor: Color) -> void:
+	_tela_flash.color = Color(cor, 0.22)
+	var tw := create_tween()
+	tw.tween_property(_tela_flash, "color:a", 0.0, 0.45)
 
 func aviso(texto: String, dur := 2.5) -> void:
 	lb_aviso.text = texto

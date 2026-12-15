@@ -37,6 +37,8 @@ var golpes := 0
 var _golpes_vistos := 0
 var _investida_t := 0.0
 var _investida_vel := Vector3.ZERO
+var _investida_total := 0.0
+var _salto := false
 var _invuln := 0.0
 var _t_combate := 0.0
 var _stats := {}
@@ -125,6 +127,12 @@ func _physics_process(delta: float) -> void:
 	if _investida_t > 0.0:
 		_investida_t -= delta
 		velocity = _investida_vel
+		if _salto:
+			var prog := 1.0 - clampf(_investida_t / max(_investida_total, 0.01), 0.0, 1.0)
+			visual.position.y = sin(prog * PI) * 1.8
+		if _investida_t <= 0.0:
+			visual.position.y = 0.0
+			visual.visible = true
 	else:
 		var v := vel_base * _mult("velocidade")
 		velocity = dir * v
@@ -167,9 +175,9 @@ func usar(chave: String) -> void:
 			return
 		"esquiva":
 			recargas["esquiva"] = recargas_max["esquiva"]
+			mundo.efeito("rastro", global_position, 3.5, Color(0.7, 0.9, 1.0), true, frente())
 			investir(frente(), 3.5, 16.0)
 			_invuln = 0.3
-			mundo.efeito("faisca", global_position + Vector3(0, 0.5, 0), 0.6, Color(0.8, 0.9, 1.0))
 			return
 		"pocao":
 			if pocoes <= 0 or hp >= hp_max:
@@ -177,7 +185,7 @@ func usar(chave: String) -> void:
 			pocoes -= 1
 			recargas["pocao"] = recargas_max["pocao"]
 			curar(hp_max * 0.4)
-			mundo.efeito("aura", global_position, 0.9, Color(1, 0.3, 0.35))
+			mundo.efeito("cura", global_position, 1.0, Color(1, 0.35, 0.4))
 			return
 	var h = habilidade(chave)
 	if h == null:
@@ -192,7 +200,7 @@ func usar(chave: String) -> void:
 	_t_combate = 4.0
 	golpes += 1
 	visual.atacar()
-	Habilidades.executar(self, h)
+	Habilidades.executar(self, h, chave == "suprema")
 
 func _ataque_basico() -> void:
 	golpes += 1
@@ -204,13 +212,18 @@ func _ataque_basico() -> void:
 	if ataque_tipo == "projetil":
 		var cor := Dados.cor(_stats.get("cor_projetil", "#ffffff"))
 		mundo.criar_projetil(self, global_position + Vector3(0, 1.0, 0) + frente() * 0.5, frente(),
-			{"velocidade": 18.0, "alcance": alcance + 1.0, "tamanho": 0.22}, dano_atual(), cor)
+			{"velocidade": 18.0, "alcance": alcance + 1.0, "tamanho": 0.22, "visual": str(_stats.get("visual_projetil", "orbe"))}, dano_atual(), cor)
 	else:
 		var centro := global_position + frente() * alcance * 0.55
 		mundo.dano_em_area(self, centro, alcance * 0.6, dano_atual(), 0.0)
-		mundo.efeito("corte", centro + Vector3(0, 0.9, 0), alcance * 0.6, Color(1, 1, 1))
+		mundo.efeito("corte", global_position + frente() * 0.2, alcance * 1.05, Dados.cor(_stats.get("cor_corte", "#ffffff")), true, frente())
 
-func investir(d: Vector3, dist: float, vel := 20.0) -> void:
+## salto = true faz o herói pular em arco; sumir = true esconde o herói no caminho (teleporte).
+func investir(d: Vector3, dist: float, vel := 20.0, salto := false, sumir := false) -> void:
+	_salto = salto
+	_investida_total = dist / vel
+	if sumir:
+		visual.visible = false
 	d.y = 0
 	if d.length() < 0.01:
 		d = frente()
@@ -284,7 +297,7 @@ func ganhar_xp(v: int) -> void:
 		hp = hp_max
 		mp = mp_max
 		pocoes = max(pocoes, 5)
-		mundo.efeito("coluna", global_position, 1.0, Color(1.0, 0.85, 0.3))
+		mundo.efeito("nivel", global_position, 1.0, Color(1.0, 0.85, 0.3))
 		if mundo.hud:
 			mundo.hud.aviso("Nível %d!" % nivel, 2.5)
 	_atualizar_rotulo()

@@ -199,6 +199,9 @@ func receber_estado(pos: Vector3, rot: float, vida: float, vida_max: float, g: i
 
 func morrer_visual() -> void:
 	morto = true
+	if mundo and Rede.modo != "servidor":
+		mundo.efeito("faisca", global_position + Vector3(0, 0.8, 0), 0.6, Color(0.7, 1.0, 0.4), false)
+		mundo.efeito("onda", global_position, 1.2, Color(0.6, 0.9, 0.4), false)
 	collision_layer = 0
 	visual.caido = true
 	var tw := create_tween()
