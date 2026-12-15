@@ -14,9 +14,18 @@ var _captura := ""
 var _frames := 0
 var demo := false
 var _quadros_captura := 150
+## Gráficos leves: sem brilho (glow), sem sombras em tempo real e sem MSAA.
+## Liga sozinho no celular, porque nele o brilho pode deixar a tela 3D preta.
+var leve := false
+var _carregando: CanvasLayer
 
 func _ready() -> void:
 	_registrar_controles()
+	leve = OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("web")
+	var cfg := ConfigFile.new()
+	if cfg.load("user://config.cfg") == OK and cfg.has_section_key("graficos", "leve"):
+		leve = bool(cfg.get_value("graficos", "leve"))
+	aplicar_graficos()
 	classes = _carregar("classes")
 	skins = _carregar("skins")
 	monstros = _carregar("monstros")
@@ -30,6 +39,45 @@ func _ready() -> void:
 			_quadros_captura = int(arg.substr(10))
 		if arg == "--demo":
 			demo = true
+
+func definir_leve(v: bool) -> void:
+	leve = v
+	var cfg := ConfigFile.new()
+	cfg.load("user://config.cfg")
+	cfg.set_value("graficos", "leve", v)
+	cfg.save("user://config.cfg")
+	aplicar_graficos()
+
+func aplicar_graficos() -> void:
+	get_viewport().msaa_3d = Viewport.MSAA_DISABLED if leve else Viewport.MSAA_2X
+
+## Troca de tela mostrando "Carregando..." antes (no celular montar o mapa demora uns segundos).
+func trocar_cena(caminho: String, texto := "Carregando...") -> void:
+	if _carregando == null:
+		_carregando = CanvasLayer.new()
+		_carregando.layer = 100
+		var fundo := ColorRect.new()
+		fundo.color = Color(0.03, 0.04, 0.1)
+		fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_carregando.add_child(fundo)
+		var l := Label.new()
+		l.name = "Texto"
+		l.add_theme_font_size_override("font_size", 34)
+		l.add_theme_color_override("font_color", Color("#ffd36a"))
+		l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_carregando.add_child(l)
+		add_child(_carregando)
+	(_carregando.get_node("Texto") as Label).text = texto
+	_carregando.visible = true
+	# espera a tela de carregando aparecer de verdade antes de travar montando a cena
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().change_scene_to_file(caminho)
+	for i in 4:
+		await get_tree().process_frame
+	_carregando.visible = false
 
 func _process(_d: float) -> void:
 	if _captura == "":

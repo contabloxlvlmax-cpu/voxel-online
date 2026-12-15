@@ -221,7 +221,7 @@ func _ready() -> void:
 	bmenu.offset_bottom = 76
 	bmenu.pressed.connect(func():
 		Rede.encerrar()
-		get_tree().change_scene_to_file("res://scenes/menu.tscn"))
+		Dados.trocar_cena("res://scenes/menu.tscn"))
 	raiz.add_child(bmenu)
 
 	# --- barra do alvo (topo centro)

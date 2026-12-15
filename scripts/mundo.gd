@@ -101,7 +101,7 @@ func erro_rede(msg: String) -> void:
 		hud.aviso(msg, 5.0)
 	get_tree().create_timer(3.0).timeout.connect(func():
 		Rede.encerrar()
-		get_tree().change_scene_to_file("res://scenes/menu.tscn"))
+		Dados.trocar_cena("res://scenes/menu.tscn"))
 
 func _criar_local() -> void:
 	if jogador_local:

@@ -112,7 +112,7 @@ func _trocar_skin(passo: int) -> void:
 func _jogar() -> void:
 	Rede.classe_id = classe_id
 	Rede.skin_id = skin_id
-	get_tree().change_scene_to_file("res://scenes/mundo.tscn")
+	Dados.trocar_cena("res://scenes/mundo.tscn", "Conectando..." if Rede.modo == "cliente" else "Entrando no mundo...")
 
 # ---------- cenário 3D (biblioteca com pedestal e cristais) ----------
 
@@ -322,7 +322,7 @@ func _interface() -> void:
 		cartoes[id] = b
 	var voltar := UI.botao("Voltar", Color("#6a6a78"), Color.WHITE, 20)
 	voltar.custom_minimum_size.y = 50
-	voltar.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/menu.tscn"))
+	voltar.pressed.connect(func(): Dados.trocar_cena("res://scenes/menu.tscn"))
 	ve.add_child(voltar)
 
 	# direita: detalhes

@@ -365,7 +365,7 @@ static func ambiente(pai: Node3D, tipo: String) -> void:
 	env.ambient_light_energy = 0.62 if noite else 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.0
-	env.glow_enabled = true
+	env.glow_enabled = not Dados.leve
 	env.glow_intensity = 0.9
 	env.glow_bloom = 0.05
 	env.glow_hdr_threshold = 0.85
@@ -379,7 +379,7 @@ static func ambiente(pai: Node3D, tipo: String) -> void:
 	sol.rotation_degrees = Vector3(-50, 150, 0)
 	sol.light_color = Color("#9fb2ff") if noite else Color("#fff1dc")
 	sol.light_energy = 0.55 if noite else 1.2
-	sol.shadow_enabled = true
+	sol.shadow_enabled = not Dados.leve
 	sol.directional_shadow_max_distance = 40.0
 	pai.add_child(sol)
 

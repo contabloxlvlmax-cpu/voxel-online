@@ -64,6 +64,15 @@ func _ready() -> void:
 	var dica := UI.rotulo("Para jogar junto: digite o endereço do seu servidor no Render (ex.: meujogo.onrender.com) ou o IP de quem criou o servidor no mesmo Wi-Fi.", 14, Color(0.7, 0.75, 0.9), 4)
 	dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(dica)
+	# Gráficos: "Leve" já vem ligado no celular. Se a tela do jogo ficar preta, use Leve.
+	var bg := UI.botao("", Color(0.16, 0.18, 0.32), Color.WHITE, 16)
+	bg.custom_minimum_size = Vector2(0, 40)
+	var rotular := func(): bg.text = "Gráficos: %s (toque para trocar)" % ("Leve" if Dados.leve else "Bonito")
+	rotular.call()
+	bg.pressed.connect(func():
+		Dados.definir_leve(not Dados.leve)
+		Dados.trocar_cena("res://scenes/menu.tscn"))
+	vb.add_child(bg)
 
 ## A vila de noite, com a câmera girando devagar em volta da fonte.
 func _fundo_3d() -> void:
@@ -95,4 +104,4 @@ func _ir(modo: String) -> void:
 	Rede.nome = nome.text.strip_edges() if nome.text.strip_edges() != "" else "Herói"
 	Rede.ip = ip.text.strip_edges() if ip.text.strip_edges() != "" else "127.0.0.1"
 	Rede.modo = modo
-	get_tree().change_scene_to_file("res://scenes/selecao.tscn")
+	Dados.trocar_cena("res://scenes/selecao.tscn")
